@@ -1,16 +1,16 @@
-<！doctype html>
-<超文本标记语言 朗="zh-CN">
-<头>
-<元 字符集="UTF-8">
-<元 姓名="视口" 内容="width=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=否">
-<标题>互动游乐场</标题>
-<风格>
-  * { 箱体尺寸: 边框框; 边缘: 0; 填充: 0; -webkit-tap-highlight-color: 透明的; }
-  超文本标记语言, 身体 {
-    宽度: 100%; 高度: 100%; 溢出: 隐藏的;
-    背景: #070b14; 颜色：#e6edf3；
-    字体系列: -apple-系统, BlinkMacSystemFont, "Segoe UI", Roboto, 无衬线;
-    触摸动作: 无;
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>互动游乐场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #070b14; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
   }
   #bg { position: fixed; inset: 0; z-index: 0; }
 
@@ -34,435 +34,435 @@
     border: 1px solid #30363d;
     border-radius: 14px;
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: 模糊(10PX);
-    箱形阴影: 0 12PX 40PX RGBA(0,0,0,.5);
-    溢出: 隐藏的;
-    过渡: 箱形阴影 .2s;
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    overflow: hidden;
+    transition: box-shadow .2s;
   }
-  .赢得.活跃的 { 箱形阴影: 0 0 0 1PX #2f81f7, 0 12PX 40PX RGBA(47,129,247,.25); }
+  .win.active { box-shadow: 0 0 0 1px #2f81f7, 0 12px 40px rgba(47,129,247,.25); }
   .win-head {
-    显示: 弯曲; 对齐项目: 中心; 差距: 8PX;
-    填充: 10PX 12PX;
-    背景: RGBA(33,38,45,.9);
-    光标: 抓住;
-    用户选择: 无;
-    触摸动作: 无;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    background: rgba(33,38,45,.9);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
   }
-  .win-head:活跃的 { 光标: 抓取; }
-  .win-dot { 宽度: 10PX; 高度: 10PX; 边界半径: 50%; 背景: #f85149; 挠曲收缩: 0; }
-  .win-title { 字体大小: .85REM; 字体粗细: 600; 弯曲: 1; }
+  .win-head:active { cursor: grabbing; }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; background: #f85149; flex-shrink: 0; }
+  .win-title { font-size: .85rem; font-weight: 600; flex: 1; }
   .win-close {
-    宽度: 26PX; 高度: 26PX; 边界半径: 8PX; 边境: 无;
-    背景: #30363d; 颜色：#e6edf3；字体大小: 1REM;
-    显示: 弯曲; 对齐项目: 中心; justify-content: 中心;
-光标：指针；
+    width: 26px; height: 26px; border-radius: 8px; border: none;
+    background: #30363d; color: #e6edf3; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
   }
-  .win-close:活跃的 { 背景: #f85149; }
-.win-body{填充：12PX；字体大小：.85rem；线高：1.6；}
-.win-body p{颜色：#8b949e；底边距：10PX；}
+  .win-close:active { background: #f85149; }
+  .win-body { padding: 12px; font-size: .85rem; line-height: 1.6; }
+  .win-body p { color: #8b949e; margin-bottom: 10px; }
 
-  .BTN {
-    显示: 屏蔽; 宽度: 100%; 文本对齐: 中心;
-填充：12px；边界半径：10px；
-    背景: #21262d; 边境: 1PX 固体 #30363d;
-    颜色：#e6edf3；字体大小: .9REM; 字体粗细: 500;
-    文字装饰: 无; 光标: 指针;
+  .btn {
+    display: block; width: 100%; text-align: center;
+    padding: 12px; border-radius: 10px;
+    background: #21262d; border: 1px solid #30363d;
+    color: #e6edf3; font-size: .9rem; font-weight: 500;
+    text-decoration: none; cursor: pointer;
   }
-  .BTN:活跃的 { 背景: #30363d; }
-  .BTN.主要的 { 背景: #2f81f7; 边框颜色: #2f81f7; 颜色：#fff；}
-  .BTN.主要的:活跃的 { 背景：#1f6feb；}
-  .BTN + .BTN { 上边距: 8PX; }
+  .btn:active { background: #30363d; }
+  .btn.primary { background: #2f81f7; border-color: #2f81f7; color: #fff; }
+  .btn.primary:active { background: #1f6feb; }
+  .btn + .btn { margin-top: 8px; }
 
   /* 打砖块画布 */
-#breakout{
-显示：亮度；宽度度：100%；高度：220px；
-边界半径：10px；背景：#0d1117；触摸动作：无；
+  #breakout {
+    display: block; width: 100%; height: 220px;
+    border-radius: 10px; background: #0d1117; touch-action: none;
   }
-  .游戏提示 { 字体大小: .75REM; 颜色: #8b949e; 上边距: 8PX; 文本对齐: 中心; }
+  .game-hint { font-size: .75rem; color: #8b949e; margin-top: 8px; text-align: center; }
 
   /* 反应力小游戏 */
-#reactBox{
-高度：140px；边界半径：10px；
-    显示: 弯曲; 对齐项目: 中心; justify-content: 中心;
-字体大小：.95rem；字体粗细：600；
-    背景: #21262d; 光标: 指针;
-    用户选择: 无; 触摸动作: 无;
+  #reactBox {
+    height: 140px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .95rem; font-weight: 600;
+    background: #21262d; cursor: pointer;
+    user-select: none; touch-action: none;
   }
-  #reactBox.等待 { 背景: #3b2f13; 颜色: #d29922; }
-#reactBox.去{背景：#1a7f37；脸色：#fff；}
-  #reactBox.完成 { 背景: #21262d; 颜色：#e6edf3；}
+  #reactBox.wait { background: #3b2f13; color: #d29922; }
+  #reactBox.go   { background: #1a7f37; color: #fff; }
+  #reactBox.done { background: #21262d; color: #e6edf3; }
 
-/*启动器按钮*/
-#启动器{
-    位置: 已修复; 底部: 18PX; 左: 50%; 改变: translateX(-50%);
-Z指数：10；显示：弯曲；距离：10px；
-填充：8px；边界半径：999PX；
-背景：RGBA(22，27，34，.85)；
-边区：1px固体#30363d；
-    背景滤光镜: 模糊(10PX);
-    -webkit-backdrop-filter: 模糊(10PX);
+  /* 启动器按钮 */
+  #launcher {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; gap: 10px;
+    padding: 8px; border-radius: 999px;
+    background: rgba(22,27,34,.85);
+    border: 1px solid #30363d;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
-  #启动器 按钮 {
-边界：无；边界半径：999px；
-填充：10PX 16PX；字体大小：.8rem；字体粗细：600；
-    背景: #21262d; 颜色：#e6edf3；光标: 指针;
+  #launcher button {
+    border: none; border-radius: 999px;
+    padding: 10px 16px; font-size: .8rem; font-weight: 600;
+    background: #21262d; color: #e6edf3; cursor: pointer;
   }
-  #启动器 按钮:活跃的 { 背景: #2f81f7; }
-</风格>
-</头>
-<身体>
+  #launcher button:active { background: #2f81f7; }
+</style>
+</head>
+<body>
 
-<帆布 身份标识="bg"></帆布>
+<canvas id="bg"></canvas>
 
-<div 班级="顶栏">
+<div class="topbar">
   <h1>互动游乐场</h1>
-  <跨度 班级="徽章">拖动窗口 · 触摸互动</跨度>
+  <span class="badge">拖动窗口 · 触摸互动</span>
 </div>
 
 <!-- 窗口 1：打砖块 -->
-<div 班级="赢" 身份标识="胜利突破" 风格="top:70px；左：12px；">
-  <div 班级="win-head">
-    <跨度 班级="win-dot"></跨度>
-    <跨度 班级="win-title">打砖块</跨度>
-    <按钮 班级="win-close" 数据关闭="胜利突破">×</按钮>
+<div class="win" id="win-breakout" style="top:70px; left:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">打砖块</span>
+    <button class="win-close" data-close="win-breakout">×</button>
   </div>
-  <div 班级="win-body">
-    <帆布 身份标识="突破"></帆布>
-    <div 班级="游戏提示">左右拖曳挡板 · 点击画布重新开始</div>
-  </！doctype 超文本标记语言>div>
+  <div class="win-body">
+    <canvas id="breakout"></canvas>
+    <div class="game-hint">左右拖动挡板 · 点击画布重新开始</div>
+  </div>
 </div>
 
-<
-！doctypediv 班级"win-head""赢"我</==</  > 0; 粒子 长度.为; 我++) (让 我 = 0; 我< 粒子.长度; 我++) ="win-react" 风格="上：120px；右：12px；">
-  <div</div>>
-    <跨度 班级="win-dot"></跨度>
-    <跨度 班级="win-title">反应力挑战</跨度>
-    <按钮 班级="win-close" 数据关闭="win-react">×</按钮>
+<!-- 窗口 2：反应力 -->
+<div class="win" id="win-react" style="top:120px; right:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">反应力挑战</span>
+    <button class="win-close" data-close="win-react">×</button>
   </div>
-  <div 班级="win-body">
-    <div 身份标识="reactBox">点击开始</div>
-    <div 班级="游戏提示">变绿立刻点击，测你的反应速度</div>
+  <div class="win-body">
+    <div id="reactBox">点击开始</div>
+    <div class="game-hint">变绿立刻点击，测你的反应速度</div>
   </div>
 </div>
 
 <!-- 窗口 3：跳转外部小游戏 -->
-<div 班级="赢" 身份标识="win-links" 风格="顶部：340px；左侧：12px；">
-  <div 班级="win-head">
-    <跨度 班级="win-dot"></跨度>
-    <跨度 班级="win-title">去外面玩</跨度>
-    <按钮 班级="win-close" 数据关闭="win-links">×</按钮>
+<div class="win" id="win-links" style="top:340px; left:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">去外面玩</span>
+    <button class="win-close" data-close="win-links">×</button>
   </div>
-  <div 班级="win-body">
+  <div class="win-body">
     <p>跳转到可在线玩的简易游戏页面：</p>
-    <一个 班级="btn主" href="https://play2048.co/" 目标="_空白" rel="noopener">2048</一个>
-    <一个 班级="btn" href="https://tetris.com/play-tetris" 目标="_空白" rel="noopener">俄罗斯方块</一个>
-    <一个 班级="btn" href="https://www.google.com/logos/2010/pacman10-i.html" 目标="_空白" rel="noopener">吃豆人</一个>
+    <a class="btn primary" href="https://play2048.co/" target="_blank" rel="noopener">2048</a>
+    <a class="btn" href="https://tetris.com/play-tetris" target="_blank" rel="noopener">俄罗斯方块</a>
+    <a class="btn" href="https://www.google.com/logos/2010/pacman10-i.html" target="_blank" rel="noopener">吃豆人</a>
   </div>
 </div>
 
 <!-- 底部启动器 -->
-<div 身份标识="启动程序">
-  <按钮 数据打开="胜利突破">打砖块</按钮>
-  <按钮 数据打开="win-react">反应力</按钮>
-  <按钮 数据打开="win-links">外部游戏</按钮>
+<div id="launcher">
+  <button data-open="win-breakout">打砖块</button>
+  <button data-open="win-react">反应力</button>
+  <button data-open="win-links">外部游戏</button>
 </div>
 
-<脚本>
+<script>
 /* ============ 动态背景：粒子连线 ============ */
-(功能 () {
-  Const 帆布 = 文档.getElementById('bg');
-Const CTX=帆布.getContext('2d')；
-  让 W, H, 粒子 = [];
-Const数字=窗户.innerWidth< 500 ? 45 : 80;
-Const link_DIST=110；
+(function () {
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COUNT = window.innerWidth < 500 ? 45 : 80;
+  const LINK_DIST = 110;
 
-  功能 调整大小() {
-W=帆布.宽度=窗门.innerWidth*devicePixelRatio；
-H=帆布.高度=窗户.innerHeight*devicePixelRatio；
-    帆布.风格.宽度 = 窗户.innerWidth + 'px';
-    帆布.风格.高度 = 窗户.innerHeight + 'px';
-CTX.setTransform(devicePixelRatio，0，0，devicePixelRatio，0，0)；
+  function resize() {
+    W = canvas.width = window.innerWidth * devicePixelRatio;
+    H = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   }
-调整大小()；
-窗户.addEventListener('调整大小'，resize)；
+  resize();
+  window.addEventListener('resize', resize);
 
-为(设i=0；i< 数数; 我++) {
-    粒子.push({
-      x： 数学.random() * 窗户.innerWidth，
-      y： 数学.random() * 窗户.内高度，
-      VX： (数学.random() - 0.5) * 0.6,
-      Vy： (数学.random() - 0.5) * 0.6,
-      r： 数学.random() * 1.6 + 0.6
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      r: Math.random() * 1.6 + 0.6
     });
   }
 
-  Const 指针= { x： -999, y： -999 };
-  窗户.addEventListener('pointintermove'，e=>{指针.x=e.ClientX；指针.y=e.clientY；})；
-窗户。addEventListener('点交错'，()=>{指针.x=-999；指针.y=-999；})；
+  const pointer = { x: -999, y: -999 };
+  window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+  window.addEventListener('pointerleave', () => { pointer.x = -999; pointer.y = -999; });
 
-函数tick(){
-CTX.clearRect(0，0，窗口。内部宽度，窗口。内部高度)；
+  function tick() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-为(粒子常数p){
-p.x+=p.VX；P.Y+=p.Vy；
-      如果 (p.x <0||p.x>窗口.innerWidth)p.VX*=-1；
-      如果 (p.y <0||P.Y>Windows.InnerHeight)p.Vy*=-1；
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
 
-// 指针抽吸
-Const DX=指针.X-P.X，Dy=指针.Y-P.y；
-我 Constd= 数学.海波(DX, Dy);
-      如果 (d< 120 && d > 0.1) {
-        p.x += DX/ d * 0.6;
-        p.y += Dy/ d * 0.6;
+      // 指针吸引
+      const dx = pointer.x - p.x, dy = pointer.y - p.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 120 && d > 0.1) {
+        p.x += dx / d * 0.6;
+        p.y += dy / d * 0.6;
       }
 
-CTX.beginPath()；
-      CTX.弧(p.x, p.y, p.r, 0, 数学.Pi * 2);
-CTX.fillStyle='rgba(47，129，247，.75)'；
-CTX.填满()；
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(47,129,247,.75)';
+      ctx.fill();
     }
 
-为   {
-</div>让J=我+1；j< 粒子.长度; j++) {
-        Const一个= 粒子[我], b= 粒子[j]；
-        ConstDist= 数学.海波(一个.x - b.x， 一个.y - b.y)；
-        如果 (距离 < link_DIST) {
-          CTX.beginPath()；
-          CTX.moveto(一个.x, 一个.y);
-          CTX.lineTo(b.x， b.y);
-          CTX.strokeStyle = `RGBA(47,129,247,${(1 - Dist/link_DIST)*0.25})'；
-CTX.线宽=1；
-CTX.中风()；
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < LINK_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(47,129,247,${(1 - dist / LINK_DIST) * 0.25})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
       }
     }
-requestAnimationFrame(滴答声)；
+    requestAnimationFrame(tick);
   }
-  滴答声();
+  tick();
 })();
 
 /* ============ 窗口拖拽 + 置顶 + 关闭 ============ */
-(功能 () {
-让zIndex=10；
-Const赢=文档.querySelectorAll('.win')；
+(function () {
+  let zIndex = 10;
+  const wins = document.querySelectorAll('.win');
 
-  功能 bringToFront(赢得) {
-赢得.风格.zIndex=++zIndex；
-赢foreach(w=>w.classList.移除('活动'))；
-逞得.classList.添加('活动')；
+  function bringToFront(win) {
+    win.style.zIndex = ++zIndex;
+    wins.forEach(w => w.classList.remove('active'));
+    win.classList.add('active');
   }
 
-赢.foreach(赢得=>{
-Const头=赢得.querySelector('.win-head')；
-让拖拽=假的，startx=0，starty=0，origLeft=0，origTop=0；
+  wins.forEach(win => {
+    const head = win.querySelector('.win-head');
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
-头.addEventListener('指向下'，E=>{
-      如果 (e.目标.最靠近的('.win-close')) 返回;
-拖拽=正确；
-bringToFront(赢得)；
-Constrect=赢得.getBoundingClientRect()；
-origLeft=rect.左；origTop=rect.顶端；
-startx=e.ClientX；starty=e.客户；
-赢得.风格.左=origLeft+'px'；
-赢得.风格.顶端=origTop+'px'；
-      赢得.风格.正确的 = 'auto';
-      头.setPointerCapture(e.pointerId);
+    head.addEventListener('pointerdown', e => {
+      if (e.target.closest('.win-close')) return;
+      dragging = true;
+      bringToFront(win);
+      const rect = win.getBoundingClientRect();
+      origLeft = rect.left; origTop = rect.top;
+      startX = e.clientX; startY = e.clientY;
+      win.style.left = origLeft + 'px';
+      win.style.top = origTop + 'px';
+      win.style.right = 'auto';
+      head.setPointerCapture(e.pointerId);
     });
 
-头.addEventListener('pointintermove'，e=>{
-      如果 (!拖拽) 返回;
-ConstNX=origLeft+(e.ClientX-startx)；
-Const纽约=origTop+(e.客户-starty)；
-      赢得.风格.左 = 数学.最大值(0, 数学.最小值(NX, 窗户.innerWidth - 赢得.offsetWidth)) + 'px';
-      赢得.风格.顶端  = 数学.最大值(0, 数学.最小值(纽约, 窗户.innerHeight - 60)) + 'px';
+    head.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const nx = origLeft + (e.clientX - startX);
+      const ny = origTop + (e.clientY - startY);
+      win.style.left = Math.max(0, Math.min(nx, window.innerWidth - win.offsetWidth)) + 'px';
+      win.style.top  = Math.max(0, Math.min(ny, window.innerHeight - 60)) + 'px';
     });
 
-头.addEventListener('指针连接'，()=>{拖拽=假的；})；
-头.addEventListener('pointcancel'，()=>{拖拽=假的；})；
+    head.addEventListener('pointerup', () => { dragging = false; });
+    head.addEventListener('pointercancel', () => { dragging = false; });
 
-赢得.addEventListener('指向下'，()=>制动器到前(赢得))；
+    win.addEventListener('pointerdown', () => bringToFront(win));
   });
 
-文档.querySelectorAll('.win-close').forEach(BTN=>{
-BTN.addEventListener('单击'，()=>{
-      Const赢得= 文档.getElementById(BTN.数据集.关闭);
-      赢得.风格.显示 = '无';
+  document.querySelectorAll('.win-close').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const win = document.getElementById(btn.dataset.close);
+      win.style.display = 'none';
     });
   });
 
-文档.querySelectorAll('#启动器按钮').forEach(BTN=>{
-BTN.addEventListener('单击'，()=>{
-      Const赢得= 文档.getElementById(BTN.数据集.打开);
-      赢得.风格.显示 = '块';
-bringToFront(赢得)；
+  document.querySelectorAll('#launcher button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const win = document.getElementById(btn.dataset.open);
+      win.style.display = 'block';
+      bringToFront(win);
     });
   });
 })();
 
 /* ============ 小游戏 1：打砖块 ============ */
-(功能 () {
-  Const帆布 = 文档.getElementById('突破');
-ConstCTX=帆布.getContext('2d')；
-  让 W, H, 桨, 球, 砖, 跑步, 分数;
+(function () {
+  const canvas = document.getElementById('breakout');
+  const ctx = canvas.getContext('2d');
+  let W, H, paddle, ball, bricks, running, score;
 
-  功能 适合() {
-Constrect=帆布.getBoundingClientRect()；
-ConstDPR=窗户.devicePixelRatio||1；
-W=帆布.宽度=rect.宽度*dpr；
-    H= 帆布.高度 = rect.高度 * DPR;
-CTX.setTransform(DPR，0，0，DPR，0，0)；
+  function fit() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.width = rect.width * dpr;
+    H = canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  功能 重置() {
-    适合();
-Constw=帆布.宽度/窗门.devicePixelRatio||1)；
-Consth=帆布.高度/(窗门.devicePixelRatio||1)；
-桨={w:70，h:8，x:w/2-35，y:h-16，速度：0}；
-球={x:w/2，y:h-30，r:4，VX:2.2，Vy：-2.6}；
-砖 = [];
-Constcols=6，行=3；
-ConstBW=(w-16)/cols，BH=14；
-为(让r=0；r< 行; r++) {
-      为 (让 c= 0; c< cols； c++) {
-        砖.推({ x： 8 + c * BW， y： 8 + r * (BH + 4), w： BW - 4, h： BH， 活着的: 正确 });
+  function reset() {
+    fit();
+    const w = canvas.width / (window.devicePixelRatio || 1);
+    const h = canvas.height / (window.devicePixelRatio || 1);
+    paddle = { w: 70, h: 8, x: w / 2 - 35, y: h - 16, speed: 0 };
+    ball = { x: w / 2, y: h - 30, r: 4, vx: 2.2, vy: -2.6 };
+    bricks = [];
+    const cols = 6, rows = 3;
+    const bw = (w - 16) / cols, bh = 14;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        bricks.push({ x: 8 + c * bw, y: 8 + r * (bh + 4), w: bw - 4, h: bh, alive: true });
       }
     }
-    分数 = 0;
-    跑步 = 正确；
+    score = 0;
+    running = true;
   }
 
-  功能 画() {
-    Constw= 帆布.宽度/(窗户.devicePixelRatio||1)；
-Consth=帆布.高度/(窗门.devicePixelRatio||1)；
-CTX.clearRect(0，0，w，h)；
+  function draw() {
+    const w = canvas.width / (window.devicePixelRatio || 1);
+    const h = canvas.height / (window.devicePixelRatio || 1);
+    ctx.clearRect(0, 0, w, h);
 
-// 砖块
-    为 (Constb……的 砖) {
-      如果 (!b.活着的) 继续;
-CTX.fillStyle='#2f81f7'；
-CTX.fillRect(b.X，b.y，b.W，b.h)；
+    // 砖块
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      ctx.fillStyle = '#2f81f7';
+      ctx.fillRect(b.x, b.y, b.w, b.h);
     }
-// 挡板
-CTX.fillStyle='#e6edf3'；
-CTX.fillRect(桨。x，桨.y，桨.w，桨.h)；
+    // 挡板
+    ctx.fillStyle = '#e6edf3';
+    ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
     // 球
-CTX.beginPath()；
-CTX.弧（球）x，球y，球r，0，数学Pi*2)；
-CTX.fillStyle='#3fb950'；
-CTX.填满()；
-//分数
-CTX.fillStyle='#8b949e'；
-    CTX.字体 = '12px无衬线';
-CTX.fillText('分数'+分数，8，H-4)；
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = '#3fb950';
+    ctx.fill();
+    // 分数
+    ctx.fillStyle = '#8b949e';
+    ctx.font = '12px sans-serif';
+    ctx.fillText('分数 ' + score, 8, h - 4);
   }
 
-  功能 步() {
-    如果 (!跑步) 返回;
-Constw=帆布.宽度/窗门.devicePixelRatio||1)；
-Consth=帆布.高度/(窗门.devicePixelRatio||1)；
+  function step() {
+    if (!running) return;
+    const w = canvas.width / (window.devicePixelRatio || 1);
+    const h = canvas.height / (window.devicePixelRatio || 1);
 
-球.X+=球VX；球.y+=球.Vy；
-结果（球）x< 球r || 球x >W-球.r)球.VX*=-1；
-    如果 (球.y < 球r) 球Vy *= -1;
+    ball.x += ball.vx; ball.y += ball.vy;
+    if (ball.x < ball.r || ball.x > w - ball.r) ball.vx *= -1;
+    if (ball.y < ball.r) ball.vy *= -1;
 
-//挡板撞！
-    如果 (球.y + 球.r > 桨.y && 球.y < 桨 + 桨h &&
-        球x >桨x&&球.x< 桨x + 桨.w) {
-      球Vy= 数学.防抱死制动态系统(球.Vy)；
-      Const打击= (球.x - (桨叶.x + 桨w/2))/(桨.W/2)；
-球.VX=打击*3.2；
+    // 挡板碰撞
+    if (ball.y + ball.r > paddle.y && ball.y < paddle.y + paddle.h &&
+        ball.x > paddle.x && ball.x < paddle.x + paddle.w) {
+      ball.vy = -Math.abs(ball.vy);
+      const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+      ball.vx = hit * 3.2;
     }
 
-<！doctype 超文本标记语言>！doctype 超文本标记语言>
-球.球Vy*=-1；为 (Constb……的 砖) {
-如果(！B.活着的)继续；如果 (!b.活着的) 继续; (!b.活着的) 继续;
-如果(球.X>b.x&&球.x>b.x&&球。x<b.x+b.w&&如果 (球.x > b.x && 球.x < b.x + b.w &&
-球的>b.y&&球.y<b.y+b.h){球.y>b.y&&球.y<b.y+B.H){
-b.活着的=false；评分++；b.活着的 = 假的; 分数++;
-常数ms=数学.圆的(性能.现在()-StartTime)；常数女士 = 数学.圆的(性能.现在() - starttime);.球Vy*=-1；
-打破；打破;;
+    // 砖块碰撞
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      if (ball.x > b.x && ball.x < b.x + b.w &&
+          ball.y > b.y && ball.y < b.y + b.h) {
+        b.alive = false; score++;
+        ball.vy *= -1;
+        break;
       }
     }
 
-如果(球.y>h+10){如果 (球.y > h + 10) {(球.y>h+10){如果 (球.y > h + 10) {
-跑步=false；正在运行=假的；=false；正在运行=假的；
-CTX.fillStyle='rgba(0，0，0，.6)'；CTX.fillStyle='rgba(0，0，0，.6)'；.fillStyle='rgba(0，0，0，.6)'；CTX.fillStyle='rgba(0，0，0，.6)'；
-CTX.fillRect(0，0，w，h)；ctx.fillRect(0，0，w，h)；.fillRect(0，0，w，h)；ctx.fillRect(0，0，w，h)；
-CTX.fillStyle='#e6edf3'；ctx.fillStyle='#e6edf3'；.fillStyle='#e6edf3'；ctx.fillStyle='#e6edf3'；
-CTX.字体='bold16px无衬线'；ctx.字体 = '粗体16px无衬线';.字体='bold16px无衬线'；ctx.字体 = '粗体16px无衬线';
-CTX.textAlign='中心'；ctx.textAlign = '中心';.textAlign='中心'；ctx.textAlign = '中心';
-      CTX.fillText('游戏结束 · 点击重开', w/ 2, h/ 2);CTX.fillText('游戏结束 · 点击重开', w/ 2, h/ 2);CTX.fillText('游戏结束 · 点击重开', w/ 2, h/ 2);CTX.fillText('游戏结束 · 点击重开', w/ 2, h/ 2);
-CTX.textAlign='开始'；ctx.textAlign='开始'；.textAlign='开始'；ctx.textAlign='开始'；
+    if (ball.y > h + 10) {
+      running = false;
+      ctx.fillStyle = 'rgba(0,0,0,.6)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e6edf3';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('游戏结束 · 点击重开', w / 2, h / 2);
+      ctx.textAlign = 'start';
     }
 
-如果(砖.每一个(b=>！B.活着的)){如果 (砖.每一个(b => !b.活着的)) {(砖.每一个(b=>！B.活着的)){如果 (砖.每一个(b => !b.活着的)) {
-跑步=false；正在运行=假的；=false；正在运行=假的；
-常数w2=w，h2=H；常数w2=w，h2=h；=w，h2=H；常数w2=w，h2=h；
-CTX.fillStyle='rgba(0，0，0，.6)'；CTX.fillStyle='rgba(0，0，0，.6)'；.fillStyle='rgba(0，0，0，.6)'；CTX.fillStyle='rgba(0，0，0，.6)'；
-CTX.fillRect(0，0，w2，h2)；ctx.fillRect(0，0，w2，h2)；.fillRect(0，0，w2，h2)；ctx.fillRect(0，0，w2，h2)；
-CTX.fillStyle='#3fb950'；ctx.fillStyle='#3fb950'；.fillStyle='#3fb950'；ctx.fillStyle='#3fb950'；
-CTX.字体='bold16px无衬线'；ctx.字体 = '粗体16px无衬线';.字体='bold16px无衬线'；ctx.字体 = '粗体16px无衬线';
-CTX.textAlign='中心'；ctx.textAlign = '中心';.textAlign='中心'；ctx.textAlign = '中心';
-CTX.fillText('通关！点击重开'，W2/2，h2/2)；ctx.fillText('通关！点击重开', w2 / 2, h2 / 2);
-CTX.textAlign='开始'；ctx.textAlign='开始'；
+    if (bricks.every(b => !b.alive)) {
+      running = false;
+      const w2 = w, h2 = h;
+      ctx.fillStyle = 'rgba(0,0,0,.6)';
+      ctx.fillRect(0, 0, w2, h2);
+      ctx.fillStyle = '#3fb950';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('通关！点击重开', w2 / 2, h2 / 2);
+      ctx.textAlign = 'start';
     }
 
-绘画()；绘画()；
-如果(运行)requestAnimationFrame(步骤)；如果(跑步)requestAnimationFrame(步)；
+    draw();
+    if (running) requestAnimationFrame(step);
   }
 
-  // 触摸/鼠标控制挡板// 触摸/鼠标控制挡板
-函数movePaddle(ClientX){功能 movePaddle(ClientX) {
-Constrect=帆布.getBoundingClientRect()；常数rect=帆布.getBoundingClientRect()；
-Constx=ClientX-rect.左；常量x=ClientX-rect.左；
-常数w=布宽度/(窗门.devicePixelRatio||1)；常数w=帆布.宽度/窗门.devicePixelRatio||1)；
-桨.x=数学.最大值(0，Math.最小值(X桨.w/2，w-桨.w))；桨.x = 数学.最大值(0, 数学.最小值(x - 桨.w / 2, w - 桨.w));
+  // 触摸/鼠标控制挡板
+  function movePaddle(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const w = canvas.width / (window.devicePixelRatio || 1);
+    paddle.x = Math.max(0, Math.min(x - paddle.w / 2, w - paddle.w));
   }
-帆布.addEventListener('pointtermove'，e=>{如果(运行)movePaddle(e.ClientX)；})；画布.addEventListener('pointintermove'，e=>{如果(跑步)movePaddle(e.ClientX)；})；
-帆布.addEventListener('指向下'，E=>{帆布.addEventListener('指向下'，E=>{
-movePaddle(e.ClientX)；
-如果(！跑步){重置()；requestAnimationFrame(步)；}如果 (!跑步) { 重置(); requestAnimationFrame(步); }
+  canvas.addEventListener('pointermove', e => { if (running) movePaddle(e.clientX); });
+  canvas.addEventListener('pointerdown', e => {
+    movePaddle(e.clientX);
+    if (!running) { reset(); requestAnimationFrame(step); }
   });
 
-重置()；重置();
-requestAnimationFrame(步骤)；requestAnimationFrame(步)；
+  reset();
+  requestAnimationFrame(step);
 })();
 
 /* ============ 小游戏 2：反应力 ============ */
-(函数(){功能 () {
-Constbox'；box.className='等待.getElementById</超文本标记语言>/超文本标记语言>'reactBox')；常数盒子 = 文档.getElementById('reactBox');
-让状态='闲置'，timer=null，startTime=0；让状态 = '闲置', 计时器 = 无效的, starttime = 0;
+(function () {
+  const box = document.getElementById('reactBox');
+  let state = 'idle', timer = null, startTime = 0;
 
-函数setIdle(){功能 setIdle() {
-状态='闲置'；状态 = '闲置';
-盒子.className="；box.className="；
-盒子.textContent='点击开始'；框.textContent='点击开始'；
+  function setIdle() {
+    state = 'idle';
+    box.className = '';
+    box.textContent = '点击开始';
   }
 
-盒子.addEventListener('单击'，()=>{盒子.addEventListener('单击'，()=>{
-如果(状态==='闲置'||状态==='已完成'){如果 (状态 === '闲置' || 状态 === '已完成') {
-状态='wait'；状态 = 'wait';
-盒子.className='wait'等待'；box.className='等待'；.className=</剧本>；
-盒子.textContent='等待变绿…'；框.textContent='等待变绿…'；
-计时器=setTimeout(()=>{计时器=setTimeout(()=>{
-状态='转'；状态 = '转';
-盒子.className='转'；框.className='转'；
-盒子.textContent='点击！'；框.textContent='点击！'；
-starttime=性能.现在()；startTime = 性能.现在();
-}，1000+数学.随机()*2000)；}, 1000 + 数学.随机() * 2000);
-}其他 如果(状态==='wait'){} 其他 如果 (状态 === 'wait') {
-clearTimeout(计时器)；clearTimeout(计时器)；
-状态='已完成'；状态 = '已完成';
-盒子.className='已完成'；框.className = '已完成';
-盒子.textContent='太早了！点击重试'；框.textContent = '太早了！点击重试';
-}其他 如果(状态==='转'){} 其他 如果 (状态 === '转') {
-//砖块碰撞！doctype 超文本标记语言>
-状态='已完成'；状态 = '已完成';
-盒子.className='已完成'；框.className = '已完成';
-盒子.textContent=女士+'ms·点击重试'；框.textContent = 女士 + 'ms·点击重试';
+  box.addEventListener('click', () => {
+    if (state === 'idle' || state === 'done') {
+      state = 'wait';
+      box.className = 'wait';
+      box.textContent = '等待变绿…';
+      timer = setTimeout(() => {
+        state = 'go';
+        box.className = 'go';
+        box.textContent = '点击！';
+        startTime = performance.now();
+      }, 1000 + Math.random() * 2000);
+    } else if (state === 'wait') {
+      clearTimeout(timer);
+      state = 'done';
+      box.className = 'done';
+      box.textContent = '太早了！点击重试';
+    } else if (state === 'go') {
+      const ms = Math.round(performance.now() - startTime);
+      state = 'done';
+      box.className = 'done';
+      box.textContent = ms + ' ms · 点击重试';
     }
   });
 })();
-</剧本>
-</身体>/身体>
-</
+</script>
+</body>
+</html>
