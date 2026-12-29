@@ -1,82 +1,82 @@
-<！doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"content="width=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>解压小站</title>
 <style>
-*{box-sizing:border-box；边距：0；填充：0；-webkit-tap-highlight-color：透明；}
-HTML，正文{
-宽度：100%；高度：100%；溢出：隐藏；
-背景：#0a0e1a；颜色：#e6edf3；
-字体系列：苹果系统，BlinkMacSystemFont，“Segoe UI”，Roboto，无衬线；
-触摸动作：无；
-用户选择：无；
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0a0e1a; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+    user-select: none;
   }
-#bg{position：固定；插值：0；z索引：0；}
-.glow{
-位置：固定；边界半径：50%；滤镜：模糊(80px)；
-不透明度：.35；z索引：0；指针事件：无；
-动画：浮点12s轻松进出无限交替；
+  #bg { position: fixed; inset: 0; z-index: 0; }
+  .glow {
+    position: fixed; border-radius: 50%; filter: blur(80px);
+    opacity: .35; z-index: 0; pointer-events: none;
+    animation: float 12s ease-in-out infinite alternate;
   }
-.glow.a{宽度：260px；高度：260px；背景：#2f81f7；顶部：-60px；左侧：-60px；}
-.glow.b{宽度：300px；高度：300px；背景：#a371f7；底部：-80px；右侧：-80px；动画延迟：-4s；}
-.glow.c{宽度：200px；高度：200px；背景：#3fb950；顶部：40%；左侧：50%；动画延迟：-8s；不透明度：.22；}
-@keyframes float{
-0%{transform:translate(0，0)scale(1)；}
-100%{transform:translate(30px，-20px)比例(1.15)；}
-  }
-
-.topbar{
-位置：固定；顶部：0；左侧：0；右侧：0；z索引：10；
-显示：柔线；对齐项目：居中；间隙：10px；
-填充：14px16px；
-背景：线性梯度(180度 ，rgba(10,14,26,.9), rgba(10,14,26,0));
-指针事件：无；
-  }
-。顶栏H1{font-size:1rem；font-weight:600；letter-spacing：.5px；}
-.topbar.badge{
-字体大小：.7rem；颜色：#8b949e；边框：1px实心#30363d；
-填充：2px8px；边界半径：999px；
+  .glow.a { width: 260px; height: 260px; background: #2f81f7; top: -60px; left: -60px; }
+  .glow.b { width: 300px; height: 300px; background: #a371f7; bottom: -80px; right: -80px; animation-delay: -4s; }
+  .glow.c { width: 200px; height: 200px; background: #3fb950; top: 40%; left: 50%; animation-delay: -8s; opacity: .22; }
+  @keyframes float {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(30px,-20px) scale(1.15); }
   }
 
-.win{
-位置：绝对；z指标：5；
-宽度：280px；
-background:rgba(22，27，34，.86)；
-边框：1px实体#30363d；
-边界半径：16px；
-背景滤镜：模糊(12px)；
--webkit-backdrop-filter:blur(12px)；
-box-shadow:014px44px rgba(0,0,0,.55);
-溢出：隐藏；
-过渡：长方体阴影.2s；
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(180deg, rgba(10,14,26,.9), rgba(10,14,26,0));
+    pointer-events: none;
   }
-。赢得。活动{box-shadow:00001px#2f81f7，014px44px rgba(47,129,247,.28);}
-.win-head{
-显示：柔线；对齐项目：居中；间隙：8px；
-填料：10px12px；
-背景：rgba(33,38,45,.9);
-光标：抓取；
-触摸动作：无；
+  .topbar h1 { font-size: 1rem; font-weight: 600; letter-spacing: .5px; }
+  .topbar .badge {
+    font-size: .7rem; color: #8b949e; border: 1px solid #30363d;
+    padding: 2px 8px; border-radius: 999px;
   }
-.win-head：活动{游标：抓取；}
-.win-dot{宽度：10px；高度：10px；边框半径：50%；背景：#f85149；弹性收缩：0；}
-.win-title{font-size：.85rem；font-weight:600；flex:1；}
-.win-close{
-宽度：26px；高度：26px；边框半径：8px；边框：无；
-背景：#30363d；颜色：#e6edf3；字体大小：1rem；
-显示：弹性；对齐项目：居中；对齐内容：居中；
-光标：指针；
-  }
-.win-close:active{background：#f85149；}
-.win-body{padding:12px；font-size：.85rem；line-height:1.6；}
-。win-body P{color：#8b949e；bargin-bottom:10px；font-size：.8rem；}
 
-/* 捏泡泡 */
-#bublewrap{
-显示：网格；网格-模板-列：重复(8，1fr)；间距：6px；
-填充：4px0；
+  .win {
+    position: absolute; z-index: 5;
+    width: 280px;
+    background: rgba(22,27,34,.86);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 44px rgba(0,0,0,.55);
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .win.active { box-shadow: 0 0 0 1px #2f81f7, 0 14px 44px rgba(47,129,247,.28); }
+  .win-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    background: rgba(33,38,45,.9);
+    cursor: grab;
+    touch-action: none;
+  }
+  .win-head:active { cursor: grabbing; }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; background: #f85149; flex-shrink: 0; }
+  .win-title { font-size: .85rem; font-weight: 600; flex: 1; }
+  .win-close {
+    width: 26px; height: 26px; border-radius: 8px; border: none;
+    background: #30363d; color: #e6edf3; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .win-close:active { background: #f85149; }
+  .win-body { padding: 12px; font-size: .85rem; line-height: 1.6; }
+  .win-body p { color: #8b949e; margin-bottom: 10px; font-size: .8rem; }
+
+  /* 捏泡泡 */
+  #bubbleWrap {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px;
+    padding: 4px 0;
   }
   .bubble {
     aspect-ratio: 1; border-radius: 50%;
@@ -215,191 +215,191 @@ box-shadow:014px44px rgba(0,0,0,.55);
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       vx: (Math.random() - 0.5) * 0.35,
-Vy：(Math.random()-0.5)*0.35，
-R:Math.random()*2.2+0.8，
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 2.2 + 0.8,
       hue: Math.random() * 360
     });
   }
 
-函数tick(){
-ctx.clearRect(0，0，window.innerWidth，window.innerHeight)；
-for(部件的const p){
-p.x+=p.vx；P.Y+=p.vy；
-if(p.x<0||p.x>window.innerWidth)p.vx*=-1；
-若(P.Y<0||P.Y>窗口内部高度)p.vy*=-1；
-ctx.beginPath()；
-ctx.arc(p.x，P.Y，p.r，0，Math.PI*2)；
-ctx.fillStyle=`hsla(${p.hue},70%,65%,.5)`;
-ctx.fill()；
+  function tick() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue},70%,65%,.5)`;
+      ctx.fill();
     }
-requestAnimationFrame(勾选)；
+    requestAnimationFrame(tick);
   }
-滴答声()；
+  tick();
 
   // 点击爆开粒子
-window.addEventListener('pointerdown'，e=>{
-if(e.target.closest('.win')||e.target.closest('#launcher'))返回；
-for(设i=0；i<10；i++){
-parts.push({
-X:e.clientX，y:e.clientY，
-VX：(Math.random()-0.5)*4，
-Vy：(Math.random()-0.5)*4，
-R:Math.random()*2.5+1，
-色调：Math.random()*360，
-寿命：1
+  window.addEventListener('pointerdown', e => {
+    if (e.target.closest('.win') || e.target.closest('#launcher')) return;
+    for (let i = 0; i < 10; i++) {
+      parts.push({
+        x: e.clientX, y: e.clientY,
+        vx: (Math.random() - 0.5) * 4,
+        vy: (Math.random() - 0.5) * 4,
+        r: Math.random() * 2.5 + 1,
+        hue: Math.random() * 360,
+        life: 1
       });
     }
   });
 
   // 让爆开的粒子衰减消失
-setInterval(()=>{
-for(设i=部分。长度-1；i>=0；i--){
-const p=部分[i]；
-if(p.life！==未定义){
-p.life-=0.04；
-p.x+=p.vx；P.Y+=p.vy；
+  setInterval(() => {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      if (p.life !== undefined) {
+        p.life -= 0.04;
+        p.x += p.vx; p.y += p.vy;
         p.vx *= 0.96; p.vy *= 0.96;
-if(p.life<=0)parts.splice(i，1)；
+        if (p.life <= 0) parts.splice(i, 1);
       }
     }
   }, 30);
 })();
 
 /* ============ 窗口拖拽 / 关闭 / 启动 ============ */
-(函数(){
-设z=10；
-Const wins=document.querySelectorAll('.win')；
-功能前端(win){
-win.style.zIndex=++z；
-wins.foreach(w=>w.classList.remove('active'))；
-win.classList.add('active')；
+(function () {
+  let z = 10;
+  const wins = document.querySelectorAll('.win');
+  function front(win) {
+    win.style.zIndex = ++z;
+    wins.forEach(w => w.classList.remove('active'));
+    win.classList.add('active');
   }
-wins.forEach(win=>{
-Const head=win.querySelector('.win-head')；
-设drag=false，sx=0，sy=0，ox=0，oy=0；
-head.addEventListener('pointerdown'，e=>{
-if(e.target.closest('.win-close'))返回；
-drag=true；前(win)；
-Const r=win.getBoundingClientRect()；
-ox=r.left；oy=r.top；sx=e.clientX；sy=e.clientY；
-赢得。风格。left=ox+'px'；win。风格。top=oy+'px'；win。风格。right='auto'；
-head.setPointerCapture(e.pointerId)；
+  wins.forEach(win => {
+    const head = win.querySelector('.win-head');
+    let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    head.addEventListener('pointerdown', e => {
+      if (e.target.closest('.win-close')) return;
+      drag = true; front(win);
+      const r = win.getBoundingClientRect();
+      ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY;
+      win.style.left = ox + 'px'; win.style.top = oy + 'px'; win.style.right = 'auto';
+      head.setPointerCapture(e.pointerId);
     });
-head.addEventListener('pointtermove'，e=>{
-if(！drag)返回；
-常数nx=ox+(e.clientX-sx)，ny=oy+(e.clientY-sy)；
-win.style.left=Math.max(0，Math.min(nx，window.innerWidth-win.offsetWidth))+'px'；
-win.style.top=Math.max(0，Math.min(ny，window.innerHeight-60))+'px'；
+    head.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const nx = ox + (e.clientX - sx), ny = oy + (e.clientY - sy);
+      win.style.left = Math.max(0, Math.min(nx, window.innerWidth - win.offsetWidth)) + 'px';
+      win.style.top  = Math.max(0, Math.min(ny, window.innerHeight - 60)) + 'px';
     });
-head.addEventListener('pointerup'，()=>drag=false)；
-head.addEventListener('pointercancel'，()=>drag=false)；
-赢得。addEventListener('pointerdown'，()=>front(win))；
+    head.addEventListener('pointerup', () => drag = false);
+    head.addEventListener('pointercancel', () => drag = false);
+    win.addEventListener('pointerdown', () => front(win));
   });
-文件。querySelectorAll('.win-close').foreach(b=>{
-b.addEventListener('click'，()=>{
-文件。getElementById(b.数据集。关闭)。风格。显示='无'；
+  document.querySelectorAll('.win-close').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById(b.dataset.close).style.display = 'none';
     });
   });
-document.querySelectorAll('#启动器按钮').forEach(b=>{
-b.addEventListener('click'，()=>{
-Const win=document.getElement ById(b.dataset.open)；
-win.style.display='block'；front(win)；
+  document.querySelectorAll('#launcher button').forEach(b => {
+    b.addEventListener('click', () => {
+      const win = document.getElementById(b.dataset.open);
+      win.style.display = 'block'; front(win);
     });
   });
 })();
 
 /* ============ 捏泡泡 ============ */
-(函数(){
-Constwrap=document.getElementById('bubblewrap')；
-函数建立(){
-wrap.innerHTML="；
-for(设i=0；i<24；i++){
-const b=document.createElement('div')；
-b.className='bubble'；
-b.addEventListener('click'，()=>{
-b.classList.add('pop')；
-如果(包装。querySelectorAll('。气泡：not(。流行音乐)')。长度===0){
-setTimeout(构建，350)；
+(function () {
+  const wrap = document.getElementById('bubbleWrap');
+  function build() {
+    wrap.innerHTML = '';
+    for (let i = 0; i < 24; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      b.addEventListener('click', () => {
+        b.classList.add('pop');
+        if (wrap.querySelectorAll('.bubble:not(.pop)').length === 0) {
+          setTimeout(build, 350);
         }
       });
       wrap.appendChild(b);
     }
   }
-建立()；
+  build();
 })();
 
 /* ============ 减压涂鸦 ============ */
-(函数(){
-Const canvas=document.getElementById('draw Canvas')；
-Const ctx=canvas.getContext('2d')；
-设drawing=false，lastx=0，lasty=0；
-const colors=['#2f81f7'，'#a371f7'，'#3fb950'，'#f85149'，'#d29922'，'#e6edf3']；
-让colorIdx=0；
+(function () {
+  const canvas = document.getElementById('drawCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, lastX = 0, lastY = 0;
+  const colors = ['#2f81f7', '#a371f7', '#3fb950', '#f85149', '#d29922', '#e6edf3'];
+  let colorIdx = 0;
 
-函数fit(){
-Const r=canvas.getBoundingClientRect()；
-Const dpr=window.devicePixelRatio||1；
-canvas.width=r.width*dpr；
-canvas.height=r.height*dpr；
-ctx.setTransform(dpr，0，0，dpr，0，0)；
-ctx.lineCap='圆形'；
-ctx.lineJoin='圆形'；
-ctx.lineWidth=4；
-ctx.strokeStyle=colors[colorIdx]；
+  function fit() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = r.width * dpr;
+    canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colors[colorIdx];
   }
-适合()；
-window.addEventListener('resize'，fit)；
+  fit();
+  window.addEventListener('resize', fit);
 
-功能pos(e){
-Const r=canvas.getBoundingClientRect()；
-return{x:e.clientX-r.left，y:e.clientY-r.top}；
-setTimeout(构建，350)；
-canvas.addEventListener('pointerdown'，e=>{
-图纸=真；
-const p=pos(e)；lastx=p.x；lasty=P.Y；
-canvas.setPointerCapture(e.pointerId)；
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    drawing = true;
+    const p = pos(e); lastX = p.x; lastY = p.y;
+    canvas.setPointerCapture(e.pointerId);
   });
-canvas.addEventListener('pointtermove'，e=>{
-if(！drawing)返回；
-const p=pos(e)；
-ctx.beginPath()；
-ctx.moveTo(lastx，lasty)；
-ctx.lineTo(p.x，P.Y)；
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(p.x, p.y);
     ctx.stroke();
-lastx=p.x；lasty=P.Y；
+    lastX = p.x; lastY = p.y;
   });
-帆布。addEventListener('pointerup'，()=>drawing=false)；
-帆布。addEventListener('pointercancel'，()=>drawing=false)；
+  canvas.addEventListener('pointerup', () => drawing = false);
+  canvas.addEventListener('pointercancel', () => drawing = false);
 
-文件。getElementById('drawClear').AddEventListener('click'，()=>{
-CTX.clearRect(0，0，画布。宽度，画布。高度)；
+  document.getElementById('drawClear').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   });
-文件。getElementById('drawColor').AddEventListener('click'，()=>{
-colorIdx=(colorIdx+1)%colors.length；
-ctx.strokeStyle=colors[colorIdx]；
+  document.getElementById('drawColor').addEventListener('click', () => {
+    colorIdx = (colorIdx + 1) % colors.length;
+    ctx.strokeStyle = colors[colorIdx];
   });
-setTimeout(构建，350)；
+})();
 
 /* ============ 呼吸引导 ============ */
-(函数(){
-Const circle=document.getElementById('呼吸圆')；
-Const text=document.getElementById('呼吸文本')；
-让相位=0；//0吸气1呼气
+(function () {
+  const circle = document.getElementById('breathCircle');
+  const text = document.getElementById('breathText');
+  let phase = 0; // 0 吸气 1 呼气
 
-函数run(){
-if(phase===0){
-circle.style.transform='scale(1.35)'；
-circle.textContent='吸气'；
-text.textContent='慢慢吸气，感受圆圈变大'；
-}else{
-circle.style.transform='scale(0.85)'；
-circle.textContent='呼气'；
-text.textContent='缓缓呼气，让圆圈缩小'；
+  function run() {
+    if (phase === 0) {
+      circle.style.transform = 'scale(1.35)';
+      circle.textContent = '吸气';
+      text.textContent = '慢慢吸气，感受圆圈变大';
+    } else {
+      circle.style.transform = 'scale(0.85)';
+      circle.textContent = '呼气';
+      text.textContent = '缓缓呼气，让圆圈缩小';
     }
-相位=1-相位；
+    phase = 1 - phase;
   }
-跑()；
-setInterval(运行，4000)；
+  run();
+  setInterval(run, 4000);
 })();
 </script>
 </body>
