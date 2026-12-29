@@ -1,0 +1,406 @@
+<！doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"content="width=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=no">
+<title>解压小站</title>
+<style>
+*{box-sizing:border-box；边距：0；填充：0；-webkit-tap-highlight-color：透明；}
+HTML，正文{
+宽度：100%；高度：100%；溢出：隐藏；
+背景：#0a0e1a；颜色：#e6edf3；
+字体系列：苹果系统，BlinkMacSystemFont，“Segoe UI”，Roboto，无衬线；
+触摸动作：无；
+用户选择：无；
+  }
+#bg{position：固定；插值：0；z索引：0；}
+.glow{
+位置：固定；边界半径：50%；滤镜：模糊(80px)；
+不透明度：.35；z索引：0；指针事件：无；
+动画：浮点12s轻松进出无限交替；
+  }
+.glow.a{宽度：260px；高度：260px；背景：#2f81f7；顶部：-60px；左侧：-60px；}
+.glow.b{宽度：300px；高度：300px；背景：#a371f7；底部：-80px；右侧：-80px；动画延迟：-4s；}
+.glow.c{宽度：200px；高度：200px；背景：#3fb950；顶部：40%；左侧：50%；动画延迟：-8s；不透明度：.22；}
+@keyframes float{
+0%{transform:translate(0，0)scale(1)；}
+100%{transform:translate(30px，-20px)比例(1.15)；}
+  }
+
+.topbar{
+位置：固定；顶部：0；左侧：0；右侧：0；z索引：10；
+显示：柔线；对齐项目：居中；间隙：10px；
+填充：14px16px；
+背景：线性梯度(180度 ，rgba(10,14,26,.9), rgba(10,14,26,0));
+指针事件：无；
+  }
+。顶栏H1{font-size:1rem；font-weight:600；letter-spacing：.5px；}
+.topbar.badge{
+字体大小：.7rem；颜色：#8b949e；边框：1px实心#30363d；
+填充：2px8px；边界半径：999px；
+  }
+
+.win{
+位置：绝对；z指标：5；
+宽度：280px；
+background:rgba(22，27，34，.86)；
+边框：1px实体#30363d；
+边界半径：16px；
+背景滤镜：模糊(12px)；
+-webkit-backdrop-filter:blur(12px)；
+box-shadow:014px44px rgba(0,0,0,.55);
+溢出：隐藏；
+过渡：长方体阴影.2s；
+  }
+。赢得。活动{box-shadow:00001px#2f81f7，014px44px rgba(47,129,247,.28);}
+.win-head{
+显示：柔线；对齐项目：居中；间隙：8px；
+填料：10px12px；
+背景：rgba(33,38,45,.9);
+光标：抓取；
+触摸动作：无；
+  }
+.win-head：活动{游标：抓取；}
+.win-dot{宽度：10px；高度：10px；边框半径：50%；背景：#f85149；弹性收缩：0；}
+.win-title{font-size：.85rem；font-weight:600；flex:1；}
+.win-close{
+宽度：26px；高度：26px；边框半径：8px；边框：无；
+背景：#30363d；颜色：#e6edf3；字体大小：1rem；
+显示：弹性；对齐项目：居中；对齐内容：居中；
+光标：指针；
+  }
+.win-close:active{background：#f85149；}
+.win-body{padding:12px；font-size：.85rem；line-height:1.6；}
+。win-body P{color：#8b949e；bargin-bottom:10px；font-size：.8rem；}
+
+/* 捏泡泡 */
+#bublewrap{
+显示：网格；网格-模板-列：重复(8，1fr)；间距：6px；
+填充：4px0；
+  }
+  .bubble {
+    aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #a371f7, #6e40c9);
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,.3);
+    transition: transform .12s, opacity .2s;
+    cursor: pointer;
+  }
+  .bubble.pop {
+    transform: scale(.2); opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 涂鸦 */
+  #drawCanvas {
+    display: block; width: 100%; height: 200px;
+    border-radius: 10px; background: #0d1117; touch-action: none;
+  }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row button {
+    flex: 1; padding: 8px; border-radius: 8px;
+    border: 1px solid #30363d; background: #21262d;
+    color: #e6edf3; font-size: .8rem; cursor: pointer;
+  }
+  .row button:active { background: #30363d; }
+
+  /* 呼吸引导 */
+  #breathCircle {
+    width: 120px; height: 120px; margin: 10px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2f81f7, #1f6feb);
+    box-shadow: 0 0 40px rgba(47,129,247,.5);
+    transition: transform 4s ease-in-out;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; color: #fff; font-weight: 600;
+  }
+  #breathText { text-align: center; color: #8b949e; font-size: .8rem; margin-top: 6px; }
+
+  #launcher {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; gap: 10px;
+    padding: 8px; border-radius: 999px;
+    background: rgba(22,27,34,.85);
+    border: 1px solid #30363d;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  #launcher button {
+    border: none; border-radius: 999px;
+    padding: 10px 16px; font-size: .8rem; font-weight: 600;
+    background: #21262d; color: #e6edf3; cursor: pointer;
+  }
+  #launcher button:active { background: #2f81f7; }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="glow a"></div>
+<div class="glow b"></div>
+<div class="glow c"></div>
+
+<div class="topbar">
+  <h1>解压小站</h1>
+  <span class="badge">点一点 · 捏一捏 · 深呼吸</span>
+</div>
+
+<!-- 窗口 1：捏泡泡 -->
+<div class="win" id="win-bubble" style="top:70px; left:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">捏泡泡</span>
+    <button class="win-close" data-close="win-bubble">×</button>
+  </div>
+  <div class="win-body">
+    <p>逐个点破，全部捏完自动重置</p>
+    <div id="bubbleWrap"></div>
+  </div>
+</div>
+
+<!-- 窗口 2：减压涂鸦 -->
+<div class="win" id="win-draw" style="top:110px; right:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">减压涂鸦</span>
+    <button class="win-close" data-close="win-draw">×</button>
+  </div>
+  <div class="win-body">
+    <canvas id="drawCanvas"></canvas>
+    <div class="row">
+      <button id="drawClear">清空</button>
+      <button id="drawColor">换色</button>
+    </div>
+  </div>
+</div>
+
+<!-- 窗口 3：呼吸引导 -->
+<div class="win" id="win-breath" style="top:360px; left:12px;">
+  <div class="win-head">
+    <span class="win-dot"></span>
+    <span class="win-title">呼吸引导</span>
+    <button class="win-close" data-close="win-breath">×</button>
+  </div>
+  <div class="win-body">
+    <div id="breathCircle">吸气</div>
+    <div id="breathText">跟着圆圈缩放呼吸</div>
+  </div>
+</div>
+
+<div id="launcher">
+  <button data-open="win-bubble">捏泡泡</button>
+  <button data-open="win-draw">涂鸦</button>
+  <button data-open="win-breath">呼吸</button>
+</div>
+
+<script>
+/* ============ 动态背景：柔光粒子 ============ */
+(function () {
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  let W, H, parts = [];
+  const COUNT = window.innerWidth < 500 ? 36 : 60;
+
+  function resize() {
+    W = canvas.width = window.innerWidth * devicePixelRatio;
+    H = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < COUNT; i++) {
+    parts.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+Vy：(Math.random()-0.5)*0.35，
+R:Math.random()*2.2+0.8，
+      hue: Math.random() * 360
+    });
+  }
+
+函数tick(){
+ctx.clearRect(0，0，window.innerWidth，window.innerHeight)；
+for(部件的const p){
+p.x+=p.vx；P.Y+=p.vy；
+if(p.x<0||p.x>window.innerWidth)p.vx*=-1；
+若(P.Y<0||P.Y>窗口内部高度)p.vy*=-1；
+ctx.beginPath()；
+ctx.arc(p.x，P.Y，p.r，0，Math.PI*2)；
+ctx.fillStyle=`hsla(${p.hue},70%,65%,.5)`;
+ctx.fill()；
+    }
+requestAnimationFrame(勾选)；
+  }
+滴答声()；
+
+  // 点击爆开粒子
+window.addEventListener('pointerdown'，e=>{
+if(e.target.closest('.win')||e.target.closest('#launcher'))返回；
+for(设i=0；i<10；i++){
+parts.push({
+X:e.clientX，y:e.clientY，
+VX：(Math.random()-0.5)*4，
+Vy：(Math.random()-0.5)*4，
+R:Math.random()*2.5+1，
+色调：Math.random()*360，
+寿命：1
+      });
+    }
+  });
+
+  // 让爆开的粒子衰减消失
+setInterval(()=>{
+for(设i=部分。长度-1；i>=0；i--){
+const p=部分[i]；
+if(p.life！==未定义){
+p.life-=0.04；
+p.x+=p.vx；P.Y+=p.vy；
+        p.vx *= 0.96; p.vy *= 0.96;
+if(p.life<=0)parts.splice(i，1)；
+      }
+    }
+  }, 30);
+})();
+
+/* ============ 窗口拖拽 / 关闭 / 启动 ============ */
+(函数(){
+设z=10；
+Const wins=document.querySelectorAll('.win')；
+功能前端(win){
+win.style.zIndex=++z；
+wins.foreach(w=>w.classList.remove('active'))；
+win.classList.add('active')；
+  }
+wins.forEach(win=>{
+Const head=win.querySelector('.win-head')；
+设drag=false，sx=0，sy=0，ox=0，oy=0；
+head.addEventListener('pointerdown'，e=>{
+if(e.target.closest('.win-close'))返回；
+drag=true；前(win)；
+Const r=win.getBoundingClientRect()；
+ox=r.left；oy=r.top；sx=e.clientX；sy=e.clientY；
+赢得。风格。left=ox+'px'；win。风格。top=oy+'px'；win。风格。right='auto'；
+head.setPointerCapture(e.pointerId)；
+    });
+head.addEventListener('pointtermove'，e=>{
+if(！drag)返回；
+常数nx=ox+(e.clientX-sx)，ny=oy+(e.clientY-sy)；
+win.style.left=Math.max(0，Math.min(nx，window.innerWidth-win.offsetWidth))+'px'；
+win.style.top=Math.max(0，Math.min(ny，window.innerHeight-60))+'px'；
+    });
+head.addEventListener('pointerup'，()=>drag=false)；
+head.addEventListener('pointercancel'，()=>drag=false)；
+赢得。addEventListener('pointerdown'，()=>front(win))；
+  });
+文件。querySelectorAll('.win-close').foreach(b=>{
+b.addEventListener('click'，()=>{
+文件。getElementById(b.数据集。关闭)。风格。显示='无'；
+    });
+  });
+document.querySelectorAll('#启动器按钮').forEach(b=>{
+b.addEventListener('click'，()=>{
+Const win=document.getElement ById(b.dataset.open)；
+win.style.display='block'；front(win)；
+    });
+  });
+})();
+
+/* ============ 捏泡泡 ============ */
+(函数(){
+Constwrap=document.getElementById('bubblewrap')；
+函数建立(){
+wrap.innerHTML="；
+for(设i=0；i<24；i++){
+const b=document.createElement('div')；
+b.className='bubble'；
+b.addEventListener('click'，()=>{
+b.classList.add('pop')；
+如果(包装。querySelectorAll('。气泡：not(。流行音乐)')。长度===0){
+setTimeout(构建，350)；
+        }
+      });
+      wrap.appendChild(b);
+    }
+  }
+建立()；
+})();
+
+/* ============ 减压涂鸦 ============ */
+(函数(){
+Const canvas=document.getElementById('draw Canvas')；
+Const ctx=canvas.getContext('2d')；
+设drawing=false，lastx=0，lasty=0；
+const colors=['#2f81f7'，'#a371f7'，'#3fb950'，'#f85149'，'#d29922'，'#e6edf3']；
+让colorIdx=0；
+
+函数fit(){
+Const r=canvas.getBoundingClientRect()；
+Const dpr=window.devicePixelRatio||1；
+canvas.width=r.width*dpr；
+canvas.height=r.height*dpr；
+ctx.setTransform(dpr，0，0，dpr，0，0)；
+ctx.lineCap='圆形'；
+ctx.lineJoin='圆形'；
+ctx.lineWidth=4；
+ctx.strokeStyle=colors[colorIdx]；
+  }
+适合()；
+window.addEventListener('resize'，fit)；
+
+功能pos(e){
+Const r=canvas.getBoundingClientRect()；
+return{x:e.clientX-r.left，y:e.clientY-r.top}；
+setTimeout(构建，350)；
+canvas.addEventListener('pointerdown'，e=>{
+图纸=真；
+const p=pos(e)；lastx=p.x；lasty=P.Y；
+canvas.setPointerCapture(e.pointerId)；
+  });
+canvas.addEventListener('pointtermove'，e=>{
+if(！drawing)返回；
+const p=pos(e)；
+ctx.beginPath()；
+ctx.moveTo(lastx，lasty)；
+ctx.lineTo(p.x，P.Y)；
+    ctx.stroke();
+lastx=p.x；lasty=P.Y；
+  });
+帆布。addEventListener('pointerup'，()=>drawing=false)；
+帆布。addEventListener('pointercancel'，()=>drawing=false)；
+
+文件。getElementById('drawClear').AddEventListener('click'，()=>{
+CTX.clearRect(0，0，画布。宽度，画布。高度)；
+  });
+文件。getElementById('drawColor').AddEventListener('click'，()=>{
+colorIdx=(colorIdx+1)%colors.length；
+ctx.strokeStyle=colors[colorIdx]；
+  });
+setTimeout(构建，350)；
+
+/* ============ 呼吸引导 ============ */
+(函数(){
+Const circle=document.getElementById('呼吸圆')；
+Const text=document.getElementById('呼吸文本')；
+让相位=0；//0吸气1呼气
+
+函数run(){
+if(phase===0){
+circle.style.transform='scale(1.35)'；
+circle.textContent='吸气'；
+text.textContent='慢慢吸气，感受圆圈变大'；
+}else{
+circle.style.transform='scale(0.85)'；
+circle.textContent='呼气'；
+text.textContent='缓缓呼气，让圆圈缩小'；
+    }
+相位=1-相位；
+  }
+跑()；
+setInterval(运行，4000)；
+})();
+</script>
+</body>
+</html>
